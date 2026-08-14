@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Animato Mobile</title>
+</head>
+<body>
+<header>
+  <div class="brand">🎬 Animato</div>
+  <button id="installBtn" class="ghost hidden">Install</button>
+</header>
+
+<main>
+<section class="stage-card">
+  <canvas id="stage" width="720" height="1280"></canvas>
+  <div class="stage-controls">
+    <button id="playBtn">▶ Play</button>
+    <button id="stopBtn">■ Stop</button>
+    <button id="recordBtn">● Record</button>
+    <button id="exportBtn">⬇ Export</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Character</h2>
+  <div class="row">
+    <label class="fileBtn">Add character image<input id="charInput" type="file" accept="image/*"></label>
+    <button id="clearChar" class="secondary">Clear</button>
+  </div>
+  <div class="grid">
+    <label>Scale<input id="scale" type="range" min=".3" max="2" value="1" step=".01"></label>
+    <label>X<input id="posX" type="range" min="-300" max="300" value="0"></label>
+    <label>Y<input id="posY" type="range" min="-500" max="500" value="0"></label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Voice & Lip Sync</h2>
+  <div class="row">
+    <label class="fileBtn">Add voice<input id="audioInput" type="file" accept="audio/*"></label>
+    <button id="micBtn" class="secondary">🎙 Record voice</button>
+  </div>
+  <audio id="audio" controls></audio>
+  <button id="lipBtn" class="primary wide">✨ Auto Lip Sync</button>
+  <p id="lipStatus" class="hint">Upload/record speech, then run Auto Lip Sync. The mouth follows detected speech energy and can be edited on the timeline.</p>
+</section>
+
+<section class="panel">
+  <h2>Scene</h2>
+  <div class="grid">
+    <label>Background<input id="bgColor" type="color" value="#9bdcff"></label>
+    <label>Duration (sec)<input id="duration" type="number" min="1" max="120" step=".5" value="10"></label>
+  </div>
+  <label>Caption<input id="caption" type="text" placeholder="Type a caption…"></label>
+</section>
+
+<section class="panel">
+  <h2>Lip-sync timeline</h2>
+  <div id="timeline" class="timeline"></div>
+  <div class="row">
+    <button id="addMouth" class="secondary">+ Mouth key</button>
+    <button id="clearMouth" class="secondary">Clear keys</button>
+  </div>
+  <p class="hint">Mouth keys: closed → small → open. Auto mode creates keys from speech energy.</p>
+</section>
+
+<section class="panel">
+  <h2>Project</h2>
+  <div class="row">
+    <button id="saveBtn" class="secondary">Save project</button>
+    <label class="fileBtn">Load project<input id="projectInput" type="file" accept=".json,application/json"></label>
+  </div>
+</section>
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script><script src="sw-register.js"></script>
+</body>
+</html>
